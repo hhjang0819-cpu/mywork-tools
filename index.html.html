@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Ch02: 문자 인코딩(UTF-8)과 문서 제목(title), Ch10: 반응형 웹을 위한 viewport 설정 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GKNU 임용메이트 | 국립경국대학교 사범대학 임용 스터디</title>
+
+  <!-- Ch04~Ch05 & Ch10: 외부 프레임워크 없이 수업에서 배운 순수 CSS(선택자, 박스모델, flex, grid, @media)로 스타일 작성 -->
+  <style>
+    /* 전체 기본 초기화 (Ch04: 전체 선택자 * 및 박스 모델) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Ch03 & Ch05: 상단 고정 헤더 (position: sticky, z-index) */
+    header.top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background-color 0.2s;
+    }
+
+    .brand-btn:hover .brand-icon {
+      background-color: #1e40af;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Ch03 & Ch05: 내비게이션 메뉴 (display: flex) */
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      color: #0f172a;
+    }
+
+    .nav-btn.active {
+      background-color: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-badge {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    /* 사용자 계정 전환 버튼 */
+    .user-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .user-btn:hover {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-info {
+      text-align: left;
+    }
+
+    .user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .user-dept {
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    /* Ch03: 메인 본문 영역 */
+    main {
+      flex: 1;
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* 히어로 배너 (Ch04~05: 박스모델, 그림자, 둥근 테두리) */
+    .hero-banner {
+      background: linear-gradient(135deg, #172554, #1e3a8a, #312e81);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #dbeafe;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: 14px;
+      color: #e0e7ff;
+      max-width: 560px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .stat-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      min-width: 96px;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    /* 학과 필터 영역 */
+    .section-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #64748b;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .text-btn:hover {
+      text-decoration: underline;
+    }
+
+    .dept-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .dept-pill {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dept-pill:hover {
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .dept-pill.active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    /* Ch10: grid 레이아웃을 활용한 검색 및 다중 필터 바 */
+    .filter-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    /* Ch04: 가상 클래스 선택자(:focus) */
+    .form-control:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .form-control.error-border {
+      border-color: #e11d48;
+    }
+
+    .sort-check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .result-count {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .primary-btn {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .primary-btn:hover {
+      background-color: #1e40af;
+    }
+
+    .secondary-btn {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background-color: #f8fafc;
+    }
+
+    .danger-btn {
+      background-color: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .danger-outline-btn {
+      background-color: #ffffff;
+      color: #e11d48;
+      border: 1px solid #fecdd3;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Ch10: CSS Grid를 이용한 3열 스터디 카드 목록 */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Ch03: 독립적인 기사 카드(<article>) 및 Ch05: box-shadow, transition */
+    article.study-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    article.study-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-open {
+      background-color: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .badge-closed {
+      background-color: #f1f5f9;
+      color: #64748b;
+      border-color: #e2e8f0;
+    }
+
+    .badge-mine {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .badge-applied {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .bookmark-btn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: #94a3b8;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .bookmark-btn.active {
+      color: #f59e0b;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 10px 0;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .card-author {
+      color: #64748b;
+    }
+
+    .card-members {
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+
+    .card-members.closed {
+      color: #94a3b8;
+    }
+
+    /* 빈 상태 박스 */
+    .empty-box {
+      background-color: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    /* 작성/수정 폼 카드 */
+    .form-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-header {
+      padding: 20px 24px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .required-mark {
+      color: #e11d48;
+    }
+
+    .error-banner {
+      background-color: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .inline-error {
+      color: #e11d48;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* 내 스터디 관리 */
+    .manage-header {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .manage-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .manage-tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .manage-tab-btn.active {
+      color: #1e3a8a;
+      border-bottom-color: #1e3a8a;
+    }
+
+    .hosted-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .applicant-row {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Ch03: 푸터(footer) */
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: #475569;
+      text-decoration: underline;
+    }
+
+    .db-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+
+    .db-badge.connected {
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* Ch05: 모달 레이어 (position: fixed, z-index) */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      border-radius: 16px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border: 1px solid #e2e8f0;
+    }
+
+    .modal-head {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      background-color: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #1d4ed8;
+      transition: width 0.3s;
+    }
+
+    /* Ch05: 화면 우측 하단 알림 토스트 (position: fixed) */
+    #toastContainer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #0f172a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.success { background-color: #065f46; }
+    .toast.error { background-color: #9f1239; }
+
+    /* Ch10: 반응형 웹 미디어 쿼리 (@media) - 태블릿 및 모바일 대응 */
+    @media (max-width: 960px) {
+      .study-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-sub, .user-info {
+        display: none;
+      }
+      .study-grid, .filter-grid, .form-row-2, .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        width: 100%;
+      }
+      .nav-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ch03: 시맨틱 태그(<header>, <nav>)를 사용한 상단 메뉴 영역 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button type="button" id="brandHomeBtn" class="brand-btn">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <div class="brand-title">GKNU 임용메이트</div>
+          <div class="brand-sub">국립경국대학교 사범대학 스터디 플랫폼</div>
+        </div>
+      </button>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <button type="button" data-nav="browse" class="nav-btn active">스터디 찾기</button>
+        <button type="button" data-nav="create" class="nav-btn">모집글 작성</button>
+        <button type="button" data-nav="manage" class="nav-btn">
+          내 스터디
+          <span id="navManageBadge" class="nav-badge hidden">0</span>
+        </button>
+      </nav>
+
+      <button type="button" id="openUserModalBtn" class="user-btn">
+        <div class="user-avatar" id="userAvatarInitial">김</div>
+        <div class="user-info">
+          <div class="user-name" id="headerUserName">김경국</div>
+          <div class="user-dept" id="headerUserDept">수학교육과 23학번</div>
+        </div>
+        <span style="font-size: 11px; color: #94a3b8;">▼</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Ch03: 시맨틱 태그(<main>)와 섹션(<section>)으로 화면 전환 구조 구성 -->
+  <main>
+
+    <!-- 화면 1: 스터디 찾기 -->
+    <section id="viewBrowse">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-tag">사범대학 9개 학과 · 교직 공통 맞춤 매칭</span>
+          <h1>함께 합격으로 가는 임용 스터디</h1>
+          <p>
+            국립경국대학교 사범대학 학우들과 전공 기출 분석, 교육학 논술, 2차 수업실연·면접 스터디를 조건별로 찾아 바로 지원해 보세요.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statOpenCount">0</div>
+            <div class="stat-label">모집중 스터디</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalMembers">0</div>
+            <div class="stat-label">참여 학우</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statDeptCount">10</div>
+            <div class="stat-label">전공·공통 분야</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-top-row">
+        <h2 class="section-label">사범대학 전공 선택</h2>
+        <button type="button" id="resetFiltersBtn" class="text-btn">필터 초기화</button>
+      </div>
+      <div id="deptFilterContainer" class="dept-pills"></div>
+
+      <!-- Ch03: 입력 폼 요소(<input>, <select>, <label>)를 활용한 다중 검색·필터 바 -->
+      <div class="filter-card">
+        <div class="filter-grid">
+          <input type="text" id="searchInput" class="form-control" placeholder="제목, 교재, 지역, 키워드 검색..." />
+          <select id="typeFilter" class="form-control" aria-label="스터디 유형 필터">
+            <option value="전체">유형: 전체</option>
+            <option value="1차 전공/교육학">1차 전공/교육학</option>
+            <option value="2차 수업실연·면접">2차 수업실연·면접</option>
+            <option value="기상·출석 인증">기상·출석 인증</option>
+            <option value="짝스터디">짝스터디</option>
+          </select>
+          <select id="modeFilter" class="form-control" aria-label="진행 방식 필터">
+            <option value="전체">방식: 전체</option>
+            <option value="대면">대면 (안동 캠퍼스/도서관)</option>
+            <option value="비대면">비대면 (Zoom/디스코드)</option>
+            <option value="혼합">혼합 (온·오프라인 병행)</option>
+          </select>
+          <div class="sort-check-wrap">
+            <select id="sortFilter" class="form-control" aria-label="정렬 기준">
+              <option value="latest">최신순</option>
+              <option value="spots">여유 인원순</option>
+              <option value="popular">인기(신청)순</option>
+            </select>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="onlyOpenCheckbox" />
+              <span>모집중만</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <p class="result-count">검색 결과 <strong id="resultCount">0</strong>건</p>
+        <button type="button" id="quickCreateBtn" class="primary-btn">+ 새 스터디 모집하기</button>
+      </div>
+
+      <div id="studyGrid" class="study-grid"></div>
+
+      <div id="emptyBrowseState" class="empty-box hidden">
+        <h3 style="font-size: 16px; margin-bottom: 6px;">조건에 맞는 스터디가 없습니다</h3>
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 14px;">필터를 초기화하거나 직접 새로운 스터디 모집글을 등록해 보세요.</p>
+        <button type="button" id="emptyResetBtn" class="secondary-btn">필터 초기화</button>
+        <button type="button" id="emptyCreateBtn" class="primary-btn">모집글 작성하기</button>
+      </div>
+    </section>
+
+    <!-- 화면 2: 모집글 작성 / 수정 (<form>, <label>, <input>, <select>, <textarea>) -->
+    <section id="viewCreate" class="hidden">
+      <div class="form-card">
+        <div class="form-header">
+          <div>
+            <h2 id="formHeading" style="font-size: 18px;">새 임용 스터디 모집글 작성</h2>
+            <p style="font-size: 12px; color: #64748b; margin-top: 2px;">전공과 진행 방식을 명확히 적을수록 스터디원을 빠르게 만날 수 있습니다.</p>
+          </div>
+          <button type="button" id="cancelCreateBtn" class="secondary-btn">취소</button>
+        </div>
+
+        <form id="studyForm" class="form-body" novalidate>
+          <div id="studyFormError" class="error-banner hidden" role="alert">
+            <span id="studyFormErrorText"></span>
+          </div>
+
+          <div>
+            <label for="inputTitle" class="field-label">모집글 제목 <span class="required-mark">*</span></label>
+            <input type="text" id="inputTitle" class="form-control" maxlength="60" placeholder="예: [수학교육과] 2027 대비 전공수학 기출 풀이 짝스터디 구합니다" required />
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="inputDepartment" class="field-label">전공 / 분야 <span class="required-mark">*</span></label>
+              <select id="inputDepartment" class="form-control" required></select>
+            </div>
+            <div>
+              <label for="inputType" class="field-label">스터디 유형 <span class="required-mark">*</span></label>
+              <select id="inputType" class="form-control" required>
+                <option value="1차 전공/교육학">1차 전공/교육학</option>
+                <option value="2차 수업실연·면접">2차 수업실연·면접</option>
+                <option value="기상·출석 인증">기상·출석 인증</option>
+                <option value="짝스터디">짝스터디</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div>
+              <label for="inputMode" class="field-label">진행 방식 <span class="required-mark">*</span></label>
+              <select id="inputMode" class="form-control" required>
+                <option value="대면">대면 (캠퍼스/안동)</option>
+                <option value="비대면">비대면 (온라인)</option>
+                <option value="혼합">혼합 (온·오프라인)</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputRegion" class="field-label">목표 응시 지역</label>
+              <select id="inputRegion" class="form-control">
+                <option value="지역 무관">지역 무관</option>
+                <option value="경북">경북</option>
+                <option value="대구">대구</option>
+                <option value="서울/경기">서울/경기</option>
+                <option value="부산/경남">부산/경남</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputMaxMembers" class="field-label">총 모집 정원 (본인 포함) <span class="required-mark">*</span></label>
+              <input type="number" id="inputMaxMembers" class="form-control" min="2" max="12" value="4" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="inputSchedule" class="field-label">진행 요일 및 시간 <span class="required-mark">*</span></label>
+              <input type="text" id="inputSchedule" class="form-control" placeholder="예: 매주 화·목 19:00 ~ 21:00" required />
+            </div>
+            <div>
+              <label for="inputLocation" class="field-label">장소 또는 사용 툴 <span class="required-mark">*</span></label>
+              <input type="text" id="inputLocation" class="form-control" placeholder="예: 사범학관 스터디룸 / Zoom" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="inputContact" class="field-label">연락 수단 (오픈채팅방 안내) <span class="required-mark">*</span></label>
+            <input type="text" id="inputContact" class="form-control" placeholder="예: 승인 시 카카오톡 오픈채팅 링크 전달" required />
+          </div>
+
+          <div>
+            <label for="inputDescription" class="field-label">커리큘럼 및 상세 안내 <span class="required-mark">*</span></label>
+            <textarea id="inputDescription" class="form-control" rows="5" placeholder="사용 교재, 진행 방식, 규칙 등을 입력하세요." required></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+            <button type="button" id="resetFormBtn" class="secondary-btn">초기화</button>
+            <button type="submit" id="submitStudyBtn" class="primary-btn">모집글 등록하기</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 화면 3: 내 스터디 관리 -->
+    <section id="viewManage" class="hidden">
+      <div class="manage-header">
+        <div>
+          <h2 style="font-size: 18px;">내 스터디 관리</h2>
+          <p style="font-size: 12px; color: #64748b; margin-top: 2px;">
+            <strong id="manageUserLabel" style="color: #1e3a8a;">김경국</strong> 님의 모집글, 지원 현황, 찜한 스터디를 관리합니다.
+          </p>
+        </div>
+        <button type="button" id="resetDemoDataBtn" class="secondary-btn">샘플 데이터 초기화</button>
+      </div>
+
+      <div class="manage-tabs">
+        <button type="button" data-manage-tab="hosted" class="manage-tab-btn active">
+          내가 모집한 스터디 (<span id="hostedCountBadge">0</span>)
+        </button>
+        <button type="button" data-manage-tab="applied" class="manage-tab-btn">
+          내가 신청한 스터디 (<span id="appliedCountBadge">0</span>)
+        </button>
+        <button type="button" data-manage-tab="bookmarked" class="manage-tab-btn">
+          찜한 스터디 (<span id="bookmarkedCountBadge">0</span>)
+        </button>
+      </div>
+
+      <div id="manageContent"></div>
+    </section>
+
+  </main>
+
+  <!-- Ch02~03: 푸터 및 하이퍼링크(<a target="_blank">) -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>GKNU 임용메이트</strong> · <span id="dbStatusBadge" class="db-badge">로컬 저장 모드</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://tc.gknu.ac.kr/" target="_blank" rel="noopener noreferrer">국립경국대 사범대학</a>
+        <a href="https://www.gknu.ac.kr/main/html.do?menu_idx=680" target="_blank" rel="noopener noreferrer">학과소개 안내</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모달 영역 -->
+  <div class="modals-wrapper">
+    <!-- 상세 보기 및 지원 모달 -->
+    <div id="studyDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <div class="modal-head">
+          <div>
+            <div id="modalBadges" class="badge-group" style="margin-bottom: 8px;"></div>
+            <h3 id="modalTitle" style="font-size: 18px;"></h3>
+          </div>
+          <button type="button" id="closeDetailModalBtn" class="secondary-btn" aria-label="모달 닫기">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="meta-grid">
+            <div><span style="color:#64748b; display:block;">작성자</span><strong id="modalAuthor"></strong></div>
+            <div><span style="color:#64748b; display:block;">목표 지역</span><strong id="modalRegion"></strong></div>
+            <div><span style="color:#64748b; display:block;">진행 일정</span><strong id="modalSchedule"></strong></div>
+            <div><span style="color:#64748b; display:block;">장소 / 툴</span><strong id="modalLocation"></strong></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <strong>모집 인원 현황</strong>
+              <strong id="modalMemberText" style="color:#1e3a8a;"></strong>
+            </div>
+            <div class="progress-track">
+              <div id="modalMemberBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:12px; color:#64748b; margin-bottom:4px;">커리큘럼 및 안내</h4>
+            <p id="modalDescription" style="font-size:13px; white-space:pre-line;"></p>
+          </div>
+
+          <div style="background-color:#eff6ff; color:#1e3a8a; padding:10px 12px; border-radius:10px; font-size:12px;">
+            💬 <span id="modalContact"></span>
+          </div>
+
+          <div id="modalActionArea" style="border-top:1px solid #f1f5f9; padding-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 학생 계정 전환 모달 -->
+    <div id="userModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <div class="modal-box" style="max-width: 420px;">
+        <div class="modal-head">
+          <h3 id="userModalTitle" style="font-size: 16px;">학생 계정 전환 (권한 테스트용)</h3>
+          <button type="button" id="closeUserModalBtn" class="secondary-btn" aria-label="닫기">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 12px; color: #64748b;">
+            다른 학우 계정으로 전환하면 <strong>내 글 수정·삭제 권한 분기</strong>와 <strong>스터디 신청·승인 흐름</strong>을 바로 확인할 수 있습니다.
+          </p>
+          <div id="demoUserList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 삭제 확인 모달 -->
+    <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-box" style="max-width: 360px;">
+        <div class="modal-body">
+          <h3 style="font-size: 16px;">모집글 삭제</h3>
+          <p style="font-size: 12px; color: #64748b;">삭제된 모집글과 신청 내역은 복구할 수 없습니다.</p>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+            <button type="button" id="confirmCancelBtn" class="secondary-btn">취소</button>
+            <button type="button" id="confirmOkBtn" class="danger-btn">삭제하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <!-- Ch06~Ch10: 자바스크립트 (변수 let/const, 배열/객체, DOM 접근, addEventListener, fetch) -->
+  <script>
+    (function () {
+      // [설정] Google Apps Script 웹 앱 URL(/exec)을 입력하면 Google Sheets DB와 연동됩니다.
+      // 비워두면 브라우저 localStorage 모드로 동작합니다.
+      const APPS_SCRIPT_URL = '';
+      const STORAGE_KEY = 'gknu_imyong_mate_v1';
+
+      // Ch07: 배열(Array)을 이용한 국립경국대학교 사범대학 9개 학과 및 공통 분야 정의
+      const DEPARTMENTS = [
+        '전체',
+        '국어교육과',
+        '윤리교육과',
+        '영어교육과',
+        '교육공학과',
+        '수학교육과',
+        '컴퓨터교육과',
+        '전기전자교육과',
+        '기계교육과',
+        '유아교육과',
+        '공통(교육학)'
+      ];
+
+      // 학과별 배지 색상 객체
+      const DEPT_COLORS = {
+        '국어교육과': 'background:#fff1f2; color:#be123c; border-color:#fecdd3;',
+        '윤리교육과': 'background:#fffbeb; color:#b45309; border-color:#fde68a;',
+        '영어교육과': 'background:#f0f9ff; color:#0369a1; border-color:#bae6fd;',
+        '교육공학과': 'background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe;',
+        '수학교육과': 'background:#eef2ff; color:#4338ca; border-color:#c7d2fe;',
+        '컴퓨터교육과': 'background:#ecfeff; color:#0e7490; border-color:#a5f3fc;',
+        '전기전자교육과': 'background:#fff7ed; color:#c2410c; border-color:#fed7aa;',
+        '기계교육과': 'background:#f1f5f9; color:#334155; border-color:#cbd5e1;',
+        '유아교육과': 'background:#fdf2f8; color:#be185d; border-color:#fbcfe8;',
+        '공통(교육학)': 'background:#ecfdf5; color:#047857; border-color:#a7f3d0;'
+      };
+
+      const DEMO_USERS = [
+        { id: 'u1', name: '김경국', department: '수학교육과', studentId: '23학번' },
+        { id: 'u2', name: '이안동', department: '국어교육과', studentId: '22학번' },
+        { id: 'u3', name: '박사범', department: '컴퓨터교육과', studentId: '24학번' },
+        { id: 'u4', name: '최유아', department: '유아교육과', studentId: '23학번' }
+      ];
+
+      const INITIAL_STUDIES = [
+        {
+          id: 's1',
+          title: '[수학교육과] 2027 대비 해석학·대수학 기출 문풀 스터디',
+          department: '수학교육과',
+          type: '1차 전공/교육학',
+          mode: '대면',
+          region: '경북',
+          schedule: '매주 화·목 19:00 ~ 21:00',
+          location: '사범학관 3층 스터디룸',
+          maxMembers: 4,
+          currentMembers: 2,
+          status: 'open',
+          authorId: 'u1',
+          authorName: '김경국 (수학교육과)',
+          description: '최근 10개년 중등 임용 수학 기출을 단원별로 풀고 칠판에 판서 설명하는 스터디입니다.',
+          contact: '승인 시 카카오톡 오픈채팅 링크 안내',
+          createdAt: 1763800000000,
+          applicants: [
+            { id: 'a1', userId: 'u3', userName: '박사범', userDept: '컴퓨터교육과', message: '부전공으로 수학 기출 감각을 익히고 싶어 지원합니다!', status: 'pending' }
+          ]
+        },
+        {
+          id: 's2',
+          title: '[국어교육과] 현대문학·문법 1일 1지문 분석 짝스터디',
+          department: '국어교육과',
+          type: '짝스터디',
+          mode: '비대면',
+          region: '지역 무관',
+          schedule: '평일 매일 22:00 ~ 22:40',
+          location: '디스코드 음성채널',
+          maxMembers: 2,
+          currentMembers: 1,
+          status: 'open',
+          authorId: 'u2',
+          authorName: '이안동 (국어교육과)',
+          description: '매일 저녁 학교 문법 핵심 개념 1개와 현대시/소설 기출 1지문을 서로 구두 인출합니다.',
+          contact: '승인 후 디스코드 초대 링크 공유',
+          createdAt: 1763790000000,
+          applicants: []
+        },
+        {
+          id: 's3',
+          title: '[공통] 교육학 논술 주 2회 개요 짜기 & 교차 첨삭',
+          department: '공통(교육학)',
+          type: '1차 전공/교육학',
+          mode: '혼합',
+          region: '경북',
+          schedule: '매주 수 18:30 (대면) / 토 10:00 (Zoom)',
+          location: '중앙도서관 그룹스터디실 2',
+          maxMembers: 5,
+          currentMembers: 3,
+          status: 'open',
+          authorId: 'u2',
+          authorName: '이안동 (국어교육과)',
+          description: '주 2회 60분 실전 모의고사를 작성하고, 서로 루브릭 기준표로 교차 채점합니다.',
+          contact: '오픈채팅방 "경국대 교육학 논술 2027"',
+          createdAt: 1763780000000,
+          applicants: []
+        },
+        {
+          id: 's4',
+          title: '[컴퓨터교육과] 정보·컴퓨터 알고리즘 & DB 기출 정복반',
+          department: '컴퓨터교육과',
+          type: '1차 전공/교육학',
+          mode: '대면',
+          region: '대구',
+          schedule: '매주 월·금 17:00 ~ 19:00',
+          location: '사범학관 실습실 앞 세미나존',
+          maxMembers: 4,
+          currentMembers: 2,
+          status: 'open',
+          authorId: 'u3',
+          authorName: '박사범 (컴퓨터교육과)',
+          description: '자료구조, 알고리즘 손코딩, DB 정규화 및 SQL 기출 문제를 집중 풀이합니다.',
+          contact: '승인 시 개별 연락 및 단톡방 초대',
+          createdAt: 1763770000000,
+          applicants: []
+        },
+        {
+          id: 's5',
+          title: '[영어교육과] 2차 영어 수업실연 & 심층면접 피드백 모임',
+          department: '영어교육과',
+          type: '2차 수업실연·면접',
+          mode: '대면',
+          region: '경북',
+          schedule: '매주 토 14:00 ~ 17:00',
+          location: '사범학관 모의수업실',
+          maxMembers: 4,
+          currentMembers: 3,
+          status: 'open',
+          authorId: 'u2',
+          authorName: '이안동 (국어교육과)',
+          description: '교실 영어 발화 속도, 판서 구성, 학생 상호작용 피드백을 주고받습니다.',
+          contact: '카카오톡 ID 안내 (승인 시)',
+          createdAt: 1763760000000,
+          applicants: []
+        },
+        {
+          id: 's6',
+          title: '[유아교육과] 오전 7시 기상 인증 + 누리과정 암기 스터디',
+          department: '유아교육과',
+          type: '기상·출석 인증',
+          mode: '비대면',
+          region: '지역 무관',
+          schedule: '월~토 오전 07:00 인증',
+          location: '카카오톡 오픈채팅 / 타임스탬프',
+          maxMembers: 6,
+          currentMembers: 4,
+          status: 'open',
+          authorId: 'u4',
+          authorName: '최유아 (유아교육과)',
+          description: '아침 7시 책상 사진과 누리과정 암기 분량을 인증하며 매일 루틴을 유지합니다.',
+          contact: '승인 후 오픈채팅 비밀번호 전달',
+          createdAt: 1763750000000,
+          applicants: []
+        },
+        {
+          id: 's7',
+          title: '[전기전자·기계교육과] 공업계열 교육론 & 회로이론 합동 스터디',
+          department: '전기전자교육과',
+          type: '1차 전공/교육학',
+          mode: '혼합',
+          region: '경북',
+          schedule: '매주 목 20:00 ~ 22:00',
+          location: '공대/사범대 인근 스터디카페',
+          maxMembers: 4,
+          currentMembers: 4,
+          status: 'closed',
+          authorId: 'u3',
+          authorName: '박사범 (컴퓨터교육과)',
+          description: '전기전자교육과 및 기계교육과 학우들이 모여 공업교육론과 전공 핵심을 정리합니다.',
+          contact: '모집 완료 (결원 시 재오픈)',
+          createdAt: 1763740000000,
+          applicants: []
+        },
+        {
+          id: 's8',
+          title: '[윤리·교육공학과] 교직 논술 및 2차 시책 면접 대비반',
+          department: '윤리교육과',
+          type: '2차 수업실연·면접',
+          mode: '비대면',
+          region: '경북',
+          schedule: '매주 일 20:30 ~ 22:00',
+          location: 'Zoom 화상회의',
+          maxMembers: 5,
+          currentMembers: 2,
+          status: 'open',
+          authorId: 'u4',
+          authorName: '최유아 (유아교육과)',
+          description: '경북·대구 교육청 시책을 함께 정리하고, 3분 타이머에 맞춰 면접 답변을 연습합니다.',
+          contact: '승인 시 Zoom 회의실 링크 발송',
+          createdAt: 1763730000000,
+          applicants: []
+        }
+      ];
+
+      // Ch07: 애플리케이션의 모든 상태를 관리하는 사용자 객체
+      let state = {
+        currentUser: DEMO_USERS[0],
+        activeView: 'browse',
+        manageTab: 'hosted',
+        filters: {
+          department: '전체',
+          type: '전체',
+          mode: '전체',
+          onlyOpen: false,
+          query: '',
+          sort: 'latest'
+        },
+        studies: [],
+        bookmarks: ['s2', 's3'],
+        editingStudyId: null,
+        selectedStudyId: null,
+        pendingDeleteId: null
+      };
+
+      // 로컬 저장소 불러오기 및 저장
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.studies) && parsed.studies.length > 0) {
+              state.studies = parsed.studies;
+              state.bookmarks = Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [];
+              if (parsed.currentUser && parsed.currentUser.id) {
+                state.currentUser = parsed.currentUser;
+              }
+            }
+          }
+        } catch (e) {
+          // 제한된 브라우저 환경 예외 대비
+        }
+        if (state.studies.length === 0) {
+          state.studies = JSON.parse(JSON.stringify(INITIAL_STUDIES));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentUser: state.currentUser,
+            studies: state.studies,
+            bookmarks: state.bookmarks
+          }));
+        } catch (e) {
+          // 저장 오류 무시
+        }
+      }
+
+      function updateDbBadge(connected, label) {
+        const badge = document.getElementById('dbStatusBadge');
+        if (!badge) return;
+        badge.textContent = label;
+        badge.className = connected ? 'db-badge connected' : 'db-badge';
+      }
+
+      // Google Apps Script(Code.gs)에서 전체 데이터 조회 (GET)
+      async function syncFromServer() {
+        if (!APPS_SCRIPT_URL) {
+          updateDbBadge(false, '로컬 저장 모드 (APPS_SCRIPT_URL 미설정)');
+          return;
+        }
+        updateDbBadge(false, 'Google Sheets 동기화 중...');
+        try {
+          const res = await fetch(APPS_SCRIPT_URL);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.studies)) {
+            if (data.studies.length > 0) {
+              state.studies = data.studies;
+              saveState();
+              renderUserHeader();
+              if (state.activeView === 'browse') renderBrowse();
+              if (state.activeView === 'manage') renderManage();
+            }
+            updateDbBadge(true, 'Google Sheets DB 연결됨');
+          }
+        } catch (err) {
+          updateDbBadge(false, '서버 연결 오류 (로컬 모드)');
+          showToast('구글 시트 데이터를 불러오지 못해 로컬 데이터를 표시합니다.', 'error');
+        }
+      }
+
+      // Google Apps Script(Code.gs)로 변경 데이터 전송 (POST)
+      async function postToServer(payload) {
+        if (!APPS_SCRIPT_URL) return;
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          showToast('서버 저장 중 네트워크 오류가 발생했습니다.', 'error');
+        }
+      }
+
+      // Ch08 & Ch10: DOM 요소 생성(createElement/appendChild) 및 setTimeout으로 알림창 자동 제거
+      function showToast(message, tone = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${tone}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 2600);
+      }
+
+      // Ch02 엔티티 코드 기반: 사용자 입력의 특수문자를 치환하여 XSS 공격 방어
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 화면 전환 함수 (Ch08: getElementById, classList 활용)
+      function setView(viewName) {
+        state.activeView = viewName;
+        document.getElementById('viewBrowse').classList.toggle('hidden', viewName !== 'browse');
+        document.getElementById('viewCreate').classList.toggle('hidden', viewName !== 'create');
+        document.getElementById('viewManage').classList.toggle('hidden', viewName !== 'manage');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.nav === viewName);
+        });
+
+        if (viewName === 'browse') renderBrowse();
+        if (viewName === 'manage') renderManage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderUserHeader() {
+        const u = state.currentUser;
+        document.getElementById('userAvatarInitial').textContent = u.name.slice(0, 1);
+        document.getElementById('headerUserName').textContent = u.name;
+        document.getElementById('headerUserDept').textContent = `${u.department} ${u.studentId}`;
+        document.getElementById('manageUserLabel').textContent = `${u.name} (${u.department})`;
+
+        const pendingCount = state.studies
+          .filter(s => s.authorId === u.id)
+          .reduce((sum, s) => sum + s.applicants.filter(a => a.status === 'pending').length, 0);
+        const badge = document.getElementById('navManageBadge');
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function renderDepartmentPills() {
+        const container = document.getElementById('deptFilterContainer');
+        container.innerHTML = DEPARTMENTS.map(dept => {
+          const active = state.filters.department === dept;
+          return `<button type="button" data-dept="${escapeHtml(dept)}" class="dept-pill ${active ? 'active' : ''}">${escapeHtml(dept)}</button>`;
+        }).join('');
+      }
+
+      function populateDepartmentSelect() {
+        const select = document.getElementById('inputDepartment');
+        select.innerHTML = DEPARTMENTS.filter(d => d !== '전체').map(d =>
+          `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`
+        ).join('');
+        if (DEPARTMENTS.includes(state.currentUser.department)) {
+          select.value = state.currentUser.department;
+        }
+      }
+
+      // Ch07: Array.filter()와 Array.sort()를 활용한 다중 조건 필터링 및 정렬
+      function getFilteredStudies() {
+        const { department, type, mode, onlyOpen, query, sort } = state.filters;
+        const q = query.trim().toLowerCase();
+
+        const list = state.studies.filter(s => {
+          if (department !== '전체' && s.department !== department) return false;
+          if (type !== '전체' && s.type !== type) return false;
+          if (mode !== '전체' && s.mode !== mode) return false;
+          if (onlyOpen && s.status !== 'open') return false;
+          if (q) {
+            const hay = `${s.title} ${s.department} ${s.description} ${s.location} ${s.region} ${s.authorName}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (sort === 'latest') {
+          list.sort((a, b) => b.createdAt - a.createdAt);
+        } else if (sort === 'spots') {
+          list.sort((a, b) => (b.maxMembers - b.currentMembers) - (a.maxMembers - a.currentMembers));
+        } else if (sort === 'popular') {
+          list.sort((a, b) => b.applicants.length - a.applicants.length);
+        }
+        return list;
+      }
+
+      // Ch06: 템플릿 문자열(`${}`)로 스터디 카드 HTML(<article>) 생성
+      function createStudyCardHtml(s) {
+        const isBookmarked = state.bookmarks.includes(s.id);
+        const isOpen = s.status === 'open';
+        const deptStyle = DEPT_COLORS[s.department] || '';
+        const statusBadge = isOpen
+          ? '<span class="badge badge-open">모집중</span>'
+          : '<span class="badge badge-closed">모집마감</span>';
+        const isMine = s.authorId === state.currentUser.id;
+        const hasApplied = s.applicants.some(a => a.userId === state.currentUser.id);
+
+        return `
+          <article class="study-card" data-study-id="${escapeHtml(s.id)}">
+            <div>
+              <div class="card-top">
+                <div class="badge-group">
+                  <span class="badge" style="${deptStyle}">${escapeHtml(s.department)}</span>
+                  ${statusBadge}
+                  ${isMine ? '<span class="badge badge-mine">내 글</span>' : ''}
+                  ${hasApplied ? '<span class="badge badge-applied">신청함</span>' : ''}
+                </div>
+                <button type="button" class="bookmark-btn ${isBookmarked ? 'active' : ''}" data-bookmark-id="${escapeHtml(s.id)}" aria-label="스터디 찜하기">
+                  ${isBookmarked ? '★' : '☆'}
+                </button>
+              </div>
+
+              <h3 class="card-title">${escapeHtml(s.title)}</h3>
+
+              <div class="card-meta">
+                <div>🏷️ ${escapeHtml(s.type)} · ${escapeHtml(s.mode)} (${escapeHtml(s.region)})</div>
+                <div>🗓️ ${escapeHtml(s.schedule)}</div>
+                <div>📍 ${escapeHtml(s.location)}</div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <span class="card-author">${escapeHtml(s.authorName)}</span>
+              <span class="card-members ${isOpen ? '' : 'closed'}">${s.currentMembers} / ${s.maxMembers}명</span>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderBrowse() {
+        renderDepartmentPills();
+
+        const openCount = state.studies.filter(s => s.status === 'open').length;
+        const totalMembers = state.studies.reduce((sum, s) => sum + s.currentMembers, 0);
+        document.getElementById('statOpenCount').textContent = openCount;
+        document.getElementById('statTotalMembers').textContent = totalMembers;
+
+        const filtered = getFilteredStudies();
+        document.getElementById('resultCount').textContent = filtered.length;
+
+        const grid = document.getElementById('studyGrid');
+        const empty = document.getElementById('emptyBrowseState');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = filtered.map(createStudyCardHtml).join('');
+        }
+      }
+
+      function openDetailModal(studyId) {
+        const s = state.studies.find(item => item.id === studyId);
+        if (!s) return;
+        state.selectedStudyId = studyId;
+
+        const deptStyle = DEPT_COLORS[s.department] || '';
+        const isOpen = s.status === 'open';
+        const statusBadge = isOpen
+          ? '<span class="badge badge-open">모집중</span>'
+          : '<span class="badge badge-closed">모집마감</span>';
+
+        document.getElementById('modalBadges').innerHTML = `
+          <span class="badge" style="${deptStyle}">${escapeHtml(s.department)}</span>
+          <span class="badge" style="background:#f1f5f9; color:#334155;">${escapeHtml(s.type)}</span>
+          <span class="badge" style="background:#f1f5f9; color:#334155;">${escapeHtml(s.mode)}</span>
+          ${statusBadge}
+        `;
+        document.getElementById('modalTitle').textContent = s.title;
+        document.getElementById('modalAuthor').textContent = s.authorName;
+        document.getElementById('modalRegion').textContent = s.region;
+        document.getElementById('modalSchedule').textContent = s.schedule;
+        document.getElementById('modalLocation').textContent = s.location;
+        document.getElementById('modalDescription').textContent = s.description;
+        document.getElementById('modalContact').textContent = s.contact;
+
+        const pct = Math.min(100, Math.round((s.currentMembers / s.maxMembers) * 100));
+        document.getElementById('modalMemberText').textContent = `${s.currentMembers} / ${s.maxMembers}명 참여중`;
+        document.getElementById('modalMemberBar').style.width = `${pct}%`;
+
+        const actionArea = document.getElementById('modalActionArea');
+        const isOwner = s.authorId === state.currentUser.id;
+        const myApp = s.applicants.find(a => a.userId === state.currentUser.id);
+
+        // Ch06: 조건문(if-else if)으로 작성자·신청자·정원 초과 상태별 UI 분기
+        if (isOwner) {
+          actionArea.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:12px; color:#64748b;">내가 작성한 모집글입니다 (지원자 ${s.applicants.length}명)</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" id="modalEditBtn" class="secondary-btn">수정</button>
+                <button type="button" id="modalManageBtn" class="primary-btn">내 스터디에서 관리</button>
+              </div>
+            </div>
+          `;
+        } else if (myApp) {
+          const label = myApp.status === 'approved' ? '참여 승인됨' : myApp.status === 'rejected' ? '마감/거절됨' : '승인 대기중';
+          actionArea.innerHTML = `
+            <div style="padding:12px; border-radius:10px; background:#fffbeb; border:1px solid #fde68a; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="font-size:12px;">
+                <strong>신청 상태: ${label}</strong>
+                <div style="color:#475569; margin-top:2px;">남긴 각오: "${escapeHtml(myApp.message)}"</div>
+              </div>
+              <button type="button" id="modalCancelAppBtn" class="secondary-btn">신청 취소</button>
+            </div>
+          `;
+        } else if (!isOpen || s.currentMembers >= s.maxMembers) {
+          actionArea.innerHTML = `
+            <div style="text-align:center; padding:10px; font-size:12px; font-weight:600; color:#64748b; background:#f1f5f9; border-radius:10px;">
+              ${s.currentMembers >= s.maxMembers ? '모집 정원이 모두 차서 신청할 수 없습니다.' : '현재 모집이 마감된 스터디입니다.'}
+            </div>
+          `;
+        } else {
+          actionArea.innerHTML = `
+            <form id="applyForm" novalidate>
+              <label for="applyMessageInput" class="field-label">스터디 지원 한마디 / 각오</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="applyMessageInput" class="form-control" maxlength="100" placeholder="예: 27년 대비 중이며 성실하게 참여하겠습니다!" required />
+                <button type="submit" class="primary-btn" style="flex-shrink:0;">참여 신청하기</button>
+              </div>
+              <p id="applyFormError" class="inline-error hidden" role="alert"></p>
+            </form>
+          `;
+        }
+
+        document.getElementById('studyDetailModal').classList.remove('hidden');
+      }
+
+      function closeDetailModal() {
+        document.getElementById('studyDetailModal').classList.add('hidden');
+        state.selectedStudyId = null;
+      }
+
+      function renderManage() {
+        const u = state.currentUser;
+        const hosted = state.studies.filter(s => s.authorId === u.id);
+        const applied = state.studies.filter(s => s.applicants.some(a => a.userId === u.id));
+        const bookmarked = state.studies.filter(s => state.bookmarks.includes(s.id));
+
+        document.getElementById('hostedCountBadge').textContent = hosted.length;
+        document.getElementById('appliedCountBadge').textContent = applied.length;
+        document.getElementById('bookmarkedCountBadge').textContent = bookmarked.length;
+
+        document.querySelectorAll('.manage-tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.manageTab === state.manageTab);
+        });
+
+        const container = document.getElementById('manageContent');
+
+        if (state.manageTab === 'hosted') {
+          if (hosted.length === 0) {
+            container.innerHTML = `<div class="empty-box"><p style="font-size:14px; color:#64748b;">아직 모집 중인 글이 없습니다.</p></div>`;
+          } else {
+            container.innerHTML = hosted.map(s => {
+              const isOpen = s.status === 'open';
+              const applicantsHtml = s.applicants.length === 0
+                ? '<div style="font-size:12px; color:#94a3b8; padding-top:6px;">아직 신청한 학우가 없습니다.</div>'
+                : s.applicants.map(a => {
+                    const st = a.status === 'approved' ? '승인됨' : a.status === 'rejected' ? '거절됨' : '대기중';
+                    return `
+                      <div class="applicant-row">
+                        <div style="font-size:12px;">
+                          <strong>${escapeHtml(a.userName)} (${escapeHtml(a.userDept)})</strong> · <span>${st}</span>
+                          <div style="color:#475569; margin-top:2px;">"${escapeHtml(a.message)}"</div>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-shrink:0;">
+                          ${a.status !== 'approved' ? `<button type="button" data-app-action="approve" data-study-id="${escapeHtml(s.id)}" data-app-id="${escapeHtml(a.id)}" class="app-action-btn primary-btn" style="padding:6px 10px; font-size:12px;">승인</button>` : ''}
+                          ${a.status !== 'rejected' ? `<button type="button" data-app-action="reject" data-study-id="${escapeHtml(s.id)}" data-app-id="${escapeHtml(a.id)}" class="app-action-btn secondary-btn" style="padding:6px 10px; font-size:12px;">거절</button>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('');
+
+              return `
+                <div class="hosted-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                    <div>
+                      <span class="badge" style="${DEPT_COLORS[s.department] || ''}">${escapeHtml(s.department)}</span>
+                      <strong style="font-size:12px; margin-left:6px; color:${isOpen ? '#047857' : '#64748b'};">${isOpen ? '모집중' : '모집마감'} (${s.currentMembers}/${s.maxMembers}명)</strong>
+                      <h3 style="font-size:16px; margin:8px 0 4px;">${escapeHtml(s.title)}</h3>
+                      <p style="font-size:12px; color:#64748b;">${escapeHtml(s.schedule)} · ${escapeHtml(s.location)}</p>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                      <button type="button" data-host-action="toggle" data-study-id="${escapeHtml(s.id)}" class="host-action-btn secondary-btn">${isOpen ? '마감하기' : '모집재개'}</button>
+                      <button type="button" data-host-action="edit" data-study-id="${escapeHtml(s.id)}" class="host-action-btn secondary-btn">수정</button>
+                      <button type="button" data-host-action="delete" data-study-id="${escapeHtml(s.id)}" class="host-action-btn danger-outline-btn">삭제</button>
+                    </div>
+                  </div>
+                  <div style="border-top:1px solid #f1f5f9; margin-top:14px; padding-top:12px;">
+                    <div style="font-size:12px; font-weight:600; color:#334155;">지원자 목록 (${s.applicants.length}명)</div>
+                    ${applicantsHtml}
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        } else if (state.manageTab === 'applied') {
+          container.innerHTML = applied.length === 0
+            ? `<div class="empty-box"><p style="font-size:14px; color:#64748b;">아직 신청한 스터디가 없습니다.</p></div>`
+            : `<div class="study-grid">${applied.map(createStudyCardHtml).join('')}</div>`;
+        } else {
+          container.innerHTML = bookmarked.length === 0
+            ? `<div class="empty-box"><p style="font-size:14px; color:#64748b;">찜한 스터디가 없습니다.</p></div>`
+            : `<div class="study-grid">${bookmarked.map(createStudyCardHtml).join('')}</div>`;
+        }
+      }
+
+      function showFormError(message, focusEl = null) {
+        const box = document.getElementById('studyFormError');
+        const text = document.getElementById('studyFormErrorText');
+        text.textContent = message;
+        box.classList.remove('hidden');
+        document.querySelectorAll('#studyForm .error-border').forEach(el => el.classList.remove('error-border'));
+        if (focusEl) {
+          focusEl.classList.add('error-border');
+          focusEl.focus();
+        }
+      }
+
+      function clearFormError() {
+        const box = document.getElementById('studyFormError');
+        if (box) box.classList.add('hidden');
+        document.querySelectorAll('#studyForm .error-border').forEach(el => el.classList.remove('error-border'));
+      }
+
+      function openCreateForm(studyToEdit = null) {
+        clearFormError();
+        state.editingStudyId = studyToEdit ? studyToEdit.id : null;
+        document.getElementById('formHeading').textContent = studyToEdit ? '모집글 수정하기' : '새 임용 스터디 모집글 작성';
+        document.getElementById('submitStudyBtn').textContent = studyToEdit ? '수정 내용 저장' : '모집글 등록하기';
+
+        if (studyToEdit) {
+          document.getElementById('inputTitle').value = studyToEdit.title;
+          document.getElementById('inputDepartment').value = studyToEdit.department;
+          document.getElementById('inputType').value = studyToEdit.type;
+          document.getElementById('inputMode').value = studyToEdit.mode;
+          document.getElementById('inputRegion').value = studyToEdit.region;
+          document.getElementById('inputMaxMembers').value = studyToEdit.maxMembers;
+          document.getElementById('inputSchedule').value = studyToEdit.schedule;
+          document.getElementById('inputLocation').value = studyToEdit.location;
+          document.getElementById('inputContact').value = studyToEdit.contact;
+          document.getElementById('inputDescription').value = studyToEdit.description;
+        } else {
+          document.getElementById('studyForm').reset();
+          populateDepartmentSelect();
+          document.getElementById('inputMaxMembers').value = 4;
+        }
+        setView('create');
+      }
+
+      function openUserModal() {
+        const list = document.getElementById('demoUserList');
+        list.innerHTML = DEMO_USERS.map(u => {
+          const active = u.id === state.currentUser.id;
+          return `
+            <button type="button" data-user-id="${escapeHtml(u.id)}" class="user-pick-btn secondary-btn" style="width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; padding:12px; ${active ? 'border-color:#2563eb; background:#eff6ff;' : ''}">
+              <div>
+                <strong>${escapeHtml(u.name)}</strong>
+                <div style="font-size:11px; color:#64748b;">${escapeHtml(u.department)} · ${escapeHtml(u.studentId)}</div>
+              </div>
+              <span style="font-size:11px; color:${active ? '#1d4ed8' : '#94a3b8'};">${active ? '현재 접속중' : '전환'}</span>
+            </button>
+          `;
+        }).join('');
+        document.getElementById('userModal').classList.remove('hidden');
+      }
+
+      // Ch09: addEventListener와 이벤트 위임(Event Delegation)으로 사용자 입력·클릭 처리
+      function bindEvents() {
+        document.getElementById('brandHomeBtn').addEventListener('click', () => setView('browse'));
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.nav === 'create') openCreateForm(null);
+            else setView(btn.dataset.nav);
+          });
+        });
+
+        document.getElementById('quickCreateBtn').addEventListener('click', () => openCreateForm(null));
+        document.getElementById('emptyCreateBtn').addEventListener('click', () => openCreateForm(null));
+        document.getElementById('cancelCreateBtn').addEventListener('click', () => setView('browse'));
+        document.getElementById('resetFormBtn').addEventListener('click', () => {
+          document.getElementById('studyForm').reset();
+          populateDepartmentSelect();
+          clearFormError();
+        });
+
+        document.getElementById('deptFilterContainer').addEventListener('click', (e) => {
+          const pill = e.target.closest('.dept-pill');
+          if (!pill) return;
+          state.filters.department = pill.dataset.dept;
+          renderBrowse();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.filters.query = e.target.value;
+          renderBrowse();
+        });
+        document.getElementById('typeFilter').addEventListener('change', (e) => {
+          state.filters.type = e.target.value;
+          renderBrowse();
+        });
+        document.getElementById('modeFilter').addEventListener('change', (e) => {
+          state.filters.mode = e.target.value;
+          renderBrowse();
+        });
+        document.getElementById('sortFilter').addEventListener('change', (e) => {
+          state.filters.sort = e.target.value;
+          renderBrowse();
+        });
+        document.getElementById('onlyOpenCheckbox').addEventListener('change', (e) => {
+          state.filters.onlyOpen = e.target.checked;
+          renderBrowse();
+        });
+
+        function resetAllFilters() {
+          state.filters = { department: '전체', type: '전체', mode: '전체', onlyOpen: false, query: '', sort: 'latest' };
+          document.getElementById('searchInput').value = '';
+          document.getElementById('typeFilter').value = '전체';
+          document.getElementById('modeFilter').value = '전체';
+          document.getElementById('sortFilter').value = 'latest';
+          document.getElementById('onlyOpenCheckbox').checked = false;
+          renderBrowse();
+        }
+        document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+        document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+        // Ch09: 이벤트 버블링과 stopPropagation()을 이용한 카드 클릭 / 북마크 분리 처리
+        document.addEventListener('click', (e) => {
+          const bmBtn = e.target.closest('.bookmark-btn');
+          if (bmBtn) {
+            e.stopPropagation();
+            const id = bmBtn.dataset.bookmarkId;
+            if (state.bookmarks.includes(id)) {
+              state.bookmarks = state.bookmarks.filter(b => b !== id);
+              showToast('찜 목록에서 제거했습니다.');
+            } else {
+              state.bookmarks.push(id);
+              showToast('스터디를 찜했습니다!', 'success');
+            }
+            saveState();
+            if (state.activeView === 'browse') renderBrowse();
+            if (state.activeView === 'manage') renderManage();
+            return;
+          }
+
+          const card = e.target.closest('.study-card');
+          if (card) openDetailModal(card.dataset.studyId);
+        });
+
+        // Ch09: submit 이벤트와 preventDefault()로 폼 검증 후 저장
+        document.getElementById('studyForm').addEventListener('input', clearFormError);
+        document.getElementById('studyForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          clearFormError();
+          const maxEl = document.getElementById('inputMaxMembers');
+          const rawMax = parseInt(maxEl.value, 10);
+          if (isNaN(rawMax) || rawMax < 2 || rawMax > 12) {
+            const msg = '총 모집 정원은 2명 이상 12명 이하로 입력해 주세요.';
+            showFormError(msg, maxEl);
+            showToast(msg, 'error');
+            return;
+          }
+
+          const requiredFields = [
+            { id: 'inputTitle', label: '모집글 제목' },
+            { id: 'inputSchedule', label: '진행 요일 및 시간' },
+            { id: 'inputLocation', label: '장소 또는 사용 툴' },
+            { id: 'inputContact', label: '연락 수단' },
+            { id: 'inputDescription', label: '커리큘럼 및 상세 안내' }
+          ];
+          for (const field of requiredFields) {
+            const el = document.getElementById(field.id);
+            if (!el.value.trim()) {
+              const msg = `${field.label}은(는) 비워두거나 공백만으로 입력할 수 없습니다.`;
+              showFormError(msg, el);
+              showToast(msg, 'error');
+              return;
+            }
+          }
+
+          if (state.editingStudyId) {
+            const existing = state.studies.find(s => s.id === state.editingStudyId);
+            if (existing && rawMax < existing.currentMembers) {
+              const msg = `총 모집 정원은 현재 참여 인원(${existing.currentMembers}명)보다 적게 설정할 수 없습니다.`;
+              showFormError(msg, maxEl);
+              showToast(msg, 'error');
+              return;
+            }
+          }
+
+          const payload = {
+            title: document.getElementById('inputTitle').value.trim(),
+            department: document.getElementById('inputDepartment').value,
+            type: document.getElementById('inputType').value,
+            mode: document.getElementById('inputMode').value,
+            region: document.getElementById('inputRegion').value,
+            maxMembers: rawMax,
+            schedule: document.getElementById('inputSchedule').value.trim(),
+            location: document.getElementById('inputLocation').value.trim(),
+            contact: document.getElementById('inputContact').value.trim(),
+            description: document.getElementById('inputDescription').value.trim()
+          };
+
+          if (state.editingStudyId) {
+            const target = state.studies.find(s => s.id === state.editingStudyId);
+            if (target && target.authorId === state.currentUser.id) {
+              Object.assign(target, payload);
+              if (target.currentMembers >= target.maxMembers) target.status = 'closed';
+              postToServer({ action: 'update', study: target });
+              showToast('모집글이 수정되었습니다.', 'success');
+            }
+            state.editingStudyId = null;
+          } else {
+            const newStudy = {
+              id: 's_' + Date.now(),
+              ...payload,
+              currentMembers: 1,
+              status: 'open',
+              authorId: state.currentUser.id,
+              authorName: `${state.currentUser.name} (${state.currentUser.department})`,
+              createdAt: Date.now(),
+              applicants: []
+            };
+            state.studies.unshift(newStudy);
+            postToServer({ action: 'create', study: newStudy });
+            showToast('새 임용 스터디가 등록되었습니다!', 'success');
+          }
+
+          saveState();
+          renderUserHeader();
+          setView('browse');
+        });
+
+        document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+        document.getElementById('studyDetailModal').addEventListener('click', (e) => {
+          if (e.target.id === 'studyDetailModal') closeDetailModal();
+        });
+
+        document.getElementById('modalActionArea').addEventListener('submit', (e) => {
+          if (e.target.id !== 'applyForm') return;
+          e.preventDefault();
+          const s = state.studies.find(item => item.id === state.selectedStudyId);
+          if (!s) return;
+          if (s.status !== 'open' || s.currentMembers >= s.maxMembers) {
+            showToast('모집 정원이 가득 차거나 마감되어 신청할 수 없습니다.', 'error');
+            openDetailModal(s.id);
+            return;
+          }
+          if (s.applicants.some(a => a.userId === state.currentUser.id)) {
+            showToast('이미 신청한 스터디입니다.', 'error');
+            openDetailModal(s.id);
+            return;
+          }
+          const applyInput = document.getElementById('applyMessageInput');
+          const applyErr = document.getElementById('applyFormError');
+          const msg = applyInput.value.trim();
+          if (!msg) {
+            if (applyErr) {
+              applyErr.textContent = '지원 한마디를 1자 이상 입력해 주세요 (공백만 입력 불가).';
+              applyErr.classList.remove('hidden');
+            }
+            applyInput.classList.add('error-border');
+            showToast('지원 한마디를 공백만으로 입력할 수 없습니다.', 'error');
+            applyInput.focus();
+            return;
+          }
+          if (applyErr) applyErr.classList.add('hidden');
+          applyInput.classList.remove('error-border');
+
+          const newApplicant = {
+            id: 'app_' + Date.now(),
+            userId: state.currentUser.id,
+            userName: state.currentUser.name,
+            userDept: state.currentUser.department,
+            message: msg,
+            status: 'pending'
+          };
+          s.applicants.push(newApplicant);
+          postToServer({ action: 'apply', studyId: s.id, applicant: newApplicant });
+          saveState();
+          renderUserHeader();
+          showToast('스터디 참여 신청이 완료되었습니다!', 'success');
+          openDetailModal(s.id);
+          if (state.activeView === 'browse') renderBrowse();
+        });
+
+        document.getElementById('modalActionArea').addEventListener('click', (e) => {
+          const s = state.studies.find(item => item.id === state.selectedStudyId);
+          if (!s) return;
+
+          if (e.target.id === 'modalEditBtn') {
+            closeDetailModal();
+            openCreateForm(s);
+          } else if (e.target.id === 'modalManageBtn') {
+            closeDetailModal();
+            state.manageTab = 'hosted';
+            setView('manage');
+          } else if (e.target.id === 'modalCancelAppBtn') {
+            const idx = s.applicants.findIndex(a => a.userId === state.currentUser.id);
+            if (idx !== -1) {
+              if (s.applicants[idx].status === 'approved' && s.currentMembers > 1) {
+                s.currentMembers -= 1;
+                if (s.currentMembers < s.maxMembers) s.status = 'open';
+              }
+              s.applicants.splice(idx, 1);
+              postToServer({ action: 'cancelApply', studyId: s.id, userId: state.currentUser.id });
+              saveState();
+              renderUserHeader();
+              showToast('신청이 취소되었습니다.');
+              openDetailModal(s.id);
+              if (state.activeView === 'browse') renderBrowse();
+              if (state.activeView === 'manage') renderManage();
+            }
+          }
+        });
+
+        document.querySelectorAll('.manage-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.manageTab = btn.dataset.manageTab;
+            renderManage();
+          });
+        });
+
+        document.getElementById('manageContent').addEventListener('click', (e) => {
+          const hostBtn = e.target.closest('.host-action-btn');
+          if (hostBtn) {
+            const studyId = hostBtn.dataset.studyId;
+            const action = hostBtn.dataset.hostAction;
+            const s = state.studies.find(item => item.id === studyId);
+            if (!s) return;
+
+            if (action === 'toggle') {
+              if (s.status === 'closed' && s.currentMembers >= s.maxMembers) {
+                showToast('현재 인원이 정원에 도달해 모집을 재개할 수 없습니다.', 'error');
+                return;
+              }
+              s.status = s.status === 'open' ? 'closed' : 'open';
+              postToServer({ action: 'toggleStatus', studyId: s.id });
+              saveState();
+              renderManage();
+              showToast(s.status === 'open' ? '모집을 재개했습니다.' : '모집을 마감했습니다.');
+            } else if (action === 'edit') {
+              openCreateForm(s);
+            } else if (action === 'delete') {
+              state.pendingDeleteId = studyId;
+              document.getElementById('confirmModal').classList.remove('hidden');
+            }
+            return;
+          }
+
+          const appBtn = e.target.closest('.app-action-btn');
+          if (appBtn) {
+            const studyId = appBtn.dataset.studyId;
+            const appId = appBtn.dataset.appId;
+            const action = appBtn.dataset.appAction;
+            const s = state.studies.find(item => item.id === studyId);
+            if (!s) return;
+            const app = s.applicants.find(a => a.id === appId);
+            if (!app) return;
+
+            if (action === 'approve') {
+              if (s.currentMembers >= s.maxMembers) {
+                showToast('이미 모집 정원이 가득 찼습니다.', 'error');
+                return;
+              }
+              if (app.status !== 'approved') {
+                app.status = 'approved';
+                s.currentMembers += 1;
+                if (s.currentMembers >= s.maxMembers) s.status = 'closed';
+              }
+              postToServer({ action: 'reviewApplicant', studyId: s.id, appId: app.id, decision: 'approved' });
+              showToast(`${app.userName} 님을 스터디원으로 승인했습니다.`, 'success');
+            } else if (action === 'reject') {
+              if (app.status === 'approved' && s.currentMembers > 1) {
+                s.currentMembers -= 1;
+                if (s.currentMembers < s.maxMembers) s.status = 'open';
+              }
+              app.status = 'rejected';
+              postToServer({ action: 'reviewApplicant', studyId: s.id, appId: app.id, decision: 'rejected' });
+              showToast(`${app.userName} 님의 신청을 거절 처리했습니다.`);
+            }
+            saveState();
+            renderUserHeader();
+            renderManage();
+          }
+        });
+
+        document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+          state.pendingDeleteId = null;
+          document.getElementById('confirmModal').classList.add('hidden');
+        });
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          if (state.pendingDeleteId) {
+            postToServer({ action: 'delete', studyId: state.pendingDeleteId });
+            state.studies = state.studies.filter(s => s.id !== state.pendingDeleteId);
+            state.bookmarks = state.bookmarks.filter(b => b !== state.pendingDeleteId);
+            state.pendingDeleteId = null;
+            saveState();
+            renderUserHeader();
+            renderManage();
+            showToast('모집글이 삭제되었습니다.');
+          }
+          document.getElementById('confirmModal').classList.add('hidden');
+        });
+
+        document.getElementById('resetDemoDataBtn').addEventListener('click', () => {
+          state.studies = JSON.parse(JSON.stringify(INITIAL_STUDIES));
+          state.bookmarks = ['s2', 's3'];
+          saveState();
+          renderUserHeader();
+          renderManage();
+          showToast('초기 샘플 데이터로 복원되었습니다.', 'success');
+        });
+
+        document.getElementById('openUserModalBtn').addEventListener('click', openUserModal);
+        document.getElementById('closeUserModalBtn').addEventListener('click', () => {
+          document.getElementById('userModal').classList.add('hidden');
+        });
+        document.getElementById('userModal').addEventListener('click', (e) => {
+          if (e.target.id === 'userModal') document.getElementById('userModal').classList.add('hidden');
+        });
+        document.getElementById('demoUserList').addEventListener('click', (e) => {
+          const btn = e.target.closest('.user-pick-btn');
+          if (!btn) return;
+          const picked = DEMO_USERS.find(u => u.id === btn.dataset.userId);
+          if (picked) {
+            state.currentUser = picked;
+            saveState();
+            renderUserHeader();
+            populateDepartmentSelect();
+            if (state.activeView === 'browse') renderBrowse();
+            if (state.activeView === 'manage') renderManage();
+            document.getElementById('userModal').classList.add('hidden');
+            showToast(`${picked.name} (${picked.department}) 계정으로 전환했습니다.`, 'success');
+          }
+        });
+      }
+
+      loadState();
+      populateDepartmentSelect();
+      renderUserHeader();
+      bindEvents();
+      setView('browse');
+      syncFromServer();
+    })();
+  </script>
+</body>
+</html>
